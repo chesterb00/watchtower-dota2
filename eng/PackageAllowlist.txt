@@ -1,0 +1,14 @@
+# NuGet packages Watchtower may reference directly (enforced by Watchtower.Guardrails.Tests).
+# Add a package only with a reason. Transitive dependencies are separately checked against a
+# denylist of injection / hooking / memory / packet-capture / input-automation libraries.
+
+Microsoft.CodeAnalysis.BannedApiAnalyzers   # compile-time fair-play guardrail (eng/BannedSymbols.txt)
+Microsoft.CodeAnalysis.CSharp               # builds the WT fair-play analyzer and its tests
+Microsoft.CodeAnalysis.Analyzers            # analyzer-authoring rules for the WT analyzer
+Microsoft.Extensions.Logging                # logging infrastructure
+Microsoft.Extensions.Logging.Abstractions   # ILogger abstractions used by libraries
+NAudio.Core                                 # audio mixing/decoding (MIT, verified owner markheath)
+NAudio.Wasapi                               # WASAPI playback, device list/notifications, MP3 via Media Foundation (MIT)
+NAudio.Vorbis                               # .ogg custom sounds (MIT; brings NVorbis, MIT)
+System.Speech                               # offline Windows voices for spoken cues, rendered locally (MIT, Microsoft)
+xunit.v3                                   # unit tests (runs on Microsoft.Testing.Platform)

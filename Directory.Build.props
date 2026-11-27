@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <Product>Watchtower</Product>
+    <Company>Watchtower</Company>
+    <Version>0.2.0</Version>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <IsFairPlayAnalyzerProject Condition="'$(MSBuildProjectName)' == 'Watchtower.FairPlay.Analyzers'">true</IsFairPlayAnalyzerProject>
+  </PropertyGroup>
+
+  <!--
+    Fair-play guardrails (see docs/FAIR_PLAY.md). Applied to EVERY project except the analyzer itself:
+      * WT0001-WT0004: our own analyzer. P/Invoke allowlist, Interop-only declarations, and a hard denylist.
+      * RS0030/RS0031: Microsoft BannedApiAnalyzers driven by eng/BannedSymbols.txt.
+      * CS8032 / AD0001: an analyzer that fails to load or crashes fails the build (fail closed).
+  -->
+  <ItemGroup Condition="'$(IsFairPlayAnalyzerProject)' != 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers" />
+    <AdditionalFiles Include="$(RepoRoot)eng\BannedSymbols.txt" Link="eng\BannedSymbols.txt" Visible="false" />
+    <AdditionalFiles Include="$(RepoRoot)eng\PInvokeAllowlist.txt" Link="eng\PInvokeAllowlist.txt" Visible="false" />
+    <ProjectReference Include="$(RepoRoot)eng\analyzers\Watchtower.FairPlay.Analyzers\Watchtower.FairPlay.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(IsFairPlayAnalyzerProject)' != 'true'">
+    <WarningsAsErrors>$(WarningsAsErrors);RS0030;RS0031;WT0001;WT0002;WT0003;WT0004;CS8032;AD0001</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

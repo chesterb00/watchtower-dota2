@@ -1,0 +1,100 @@
+[
+ {
+  "hero_id": 1,
+  "lane_role": 1,
+  "time": 900,
+  "games": "42",
+  "wins": "26"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 2,
+  "time": 900,
+  "games": "3",
+  "wins": "0"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 1,
+  "time": 1800,
+  "games": "354",
+  "wins": "170"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 2,
+  "time": 1800,
+  "games": "17",
+  "wins": "9"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 3,
+  "time": 1800,
+  "games": "14",
+  "wins": "7"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 1,
+  "time": 2700,
+  "games": "791",
+  "wins": "387"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 2,
+  "time": 2700,
+  "games": "28",
+  "wins": "12"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 3,
+  "time": 2700,
+  "games": "17",
+  "wins": "9"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 1,
+  "time": 3600,
+  "games": "284",
+  "wins": "167"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 2,
+  "time": 3600,
+  "games": "15",
+  "wins": "8"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 3,
+  "time": 3600,
+  "games": "6",
+  "wins": "3"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 1,
+  "time": 5400,
+  "games": "62",
+  "wins": "29"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 2,
+  "time": 5400,
+  "games": "5",
+  "wins": "1"
+ },
+ {
+  "hero_id": 1,
+  "lane_role": 3,
+  "time": 5400,
+  "games": "2",
+  "wins": "1"
+ }
+]

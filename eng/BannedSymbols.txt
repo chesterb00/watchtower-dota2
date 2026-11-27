@@ -1,0 +1,17 @@
+P:System.Diagnostics.Process.MainModule;Fair-play: reads another process's memory internally. Never inspect game processes.
+P:System.Diagnostics.Process.Modules;Fair-play: reads another process's memory internally. Never inspect game processes.
+P:System.Diagnostics.Process.Handle;Fair-play: opens a process handle. Use Environment.ProcessId / Environment.WorkingSet for self-diagnostics.
+P:System.Diagnostics.Process.SafeHandle;Fair-play: opens a process handle.
+M:System.Diagnostics.Process.GetProcesses;Fair-play: no process enumeration. Dota is detected via the GSI heartbeat and its window title.
+M:System.Diagnostics.Process.GetProcesses(System.String);Fair-play: no process enumeration.
+M:System.Diagnostics.Process.GetProcessesByName(System.String);Fair-play: no process enumeration.
+M:System.Diagnostics.Process.GetProcessesByName(System.String,System.String);Fair-play: no process enumeration.
+M:System.Diagnostics.Process.GetProcessById(System.Int32);Fair-play: never obtain other processes.
+M:System.Diagnostics.Process.GetProcessById(System.Int32,System.String);Fair-play: never obtain other processes.
+T:System.Windows.Forms.SendKeys;Fair-play: input automation is forbidden.
+T:System.Runtime.InteropServices.NativeLibrary;Fair-play: dynamic native loading would bypass the P/Invoke allowlist.
+M:System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer(System.IntPtr,System.Type);Fair-play: bypasses the P/Invoke allowlist.
+M:System.Runtime.InteropServices.Marshal.GetDelegateForFunctionPointer``1(System.IntPtr);Fair-play: bypasses the P/Invoke allowlist.
+F:System.Net.Sockets.SocketType.Raw;Fair-play: raw sockets enable packet sniffing, which is forbidden.
+M:System.Net.Sockets.Socket.IOControl(System.Net.Sockets.IOControlCode,System.Byte[],System.Byte[]);Fair-play: SIO_RCVALL packet capture is forbidden.
+M:System.Net.Sockets.Socket.IOControl(System.Int32,System.Byte[],System.Byte[]);Fair-play: SIO_RCVALL packet capture is forbidden.

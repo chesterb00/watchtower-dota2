@@ -1,0 +1,60 @@
+{
+ "1": {
+  "id": 1,
+  "name": "npc_dota_hero_antimage",
+  "primary_attr": "agi",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker"
+  ],
+  "img": "/apps/dota2/images/dota_react/heroes/antimage.png?",
+  "icon": "/apps/dota2/images/dota_react/heroes/icons/antimage.png?",
+  "localized_name": "Anti-Mage"
+ },
+ "2": {
+  "id": 2,
+  "name": "npc_dota_hero_axe",
+  "primary_attr": "str",
+  "attack_type": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Carry"
+  ],
+  "img": "/apps/dota2/images/dota_react/heroes/axe.png?",
+  "icon": "/apps/dota2/images/dota_react/heroes/icons/axe.png?",
+  "localized_name": "Axe"
+ },
+ "5": {
+  "id": 5,
+  "name": "npc_dota_hero_crystal_maiden",
+  "primary_attr": "int",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker"
+  ],
+  "img": "/apps/dota2/images/dota_react/heroes/crystal_maiden.png?",
+  "icon": "/apps/dota2/images/dota_react/heroes/icons/crystal_maiden.png?",
+  "localized_name": "Crystal Maiden"
+ },
+ "14": {
+  "id": 14,
+  "name": "npc_dota_hero_pudge",
+  "primary_attr": "str",
+  "attack_type": "Melee",
+  "roles": [
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ],
+  "img": "/apps/dota2/images/dota_react/heroes/pudge.png?",
+  "icon": "/apps/dota2/images/dota_react/heroes/icons/pudge.png?",
+  "localized_name": "Pudge"
+ }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer tool: measures the portrait matcher (Issue 11) on synthetic slots made from the downloaded
+       hero portraits, cuts slots out of draft screenshots, and evaluates a labelled corpus of real slots. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>PortraitBench</AssemblyName>
+    <!-- WPF only to read JPG screenshots (Steam's default format). -->
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Watchtower.Core\Watchtower.Core.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Data\Watchtower.Draft.Data.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Vision\Watchtower.Draft.Vision.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+blind=True allies=1@1
+pos 1 taken by 1
+  Hero 115 +0.1363 meta +0.1287 counter +0.0000 syn +0.0851 risk 0.0775 | Meta pick · 53.4% WR · +2.1% with Hero 001
+  Hero 114 +0.0962 meta +0.1248 counter +0.0000 syn +0.0582 risk 0.0868 | Meta pick · 53.4% WR · +1.5% with Hero 001
+  Hero 080 +0.0640 meta +0.0665 counter +0.0000 syn +0.0756 risk 0.0781 | Meta pick · 51.8% WR · +1.9% with Hero 001
+  Hero 058 +0.0595 meta +0.1449 counter +0.0000 syn -0.0164 risk 0.0690 | Safe blind pick · 53.7% WR
+  Hero 014 +0.0566 meta +0.1436 counter +0.0000 syn -0.0002 risk 0.0868 | Meta pick · 53.9% WR
+pos 2 open
+  Hero 032 +0.0763 meta +0.0966 counter +0.0000 syn +0.0663 risk 0.0866 | Meta pick · 52.6% WR · +1.7% with Hero 001
+  Hero 068 +0.0536 meta +0.0906 counter +0.0000 syn +0.0325 risk 0.0694 | Safe blind pick · 52.4% WR · +0.8% with Hero 001
+  Hero 031 +0.0419 meta +0.1073 counter +0.0000 syn +0.0018 risk 0.0673 | Safe blind pick · 52.8% WR
+  Hero 005 +0.0409 meta +0.0400 counter +0.0000 syn +0.0788 risk 0.0778 | Meta pick · 51.1% WR · +2.0% with Hero 001
+  Hero 014 +0.0081 meta +0.0951 counter +0.0000 syn -0.0002 risk 0.0868 | Meta pick · 53.8% WR
+pos 3 open
+  Hero 101 +0.1410 meta +0.1427 counter +0.0000 syn +0.0725 risk 0.0742 | Safe blind pick · 53.7% WR · +1.8% with Hero 001
+  Hero 093 +0.1007 meta +0.1265 counter +0.0000 syn +0.0512 risk 0.0770 | Meta pick · 53.4% WR · +1.3% with Hero 001
+  Hero 097 +0.0620 meta +0.1616 counter +0.0000 syn -0.0347 risk 0.0649 | Safe blind pick · 54.2% WR
+  Hero 121 +0.0462 meta +0.0878 counter +0.0000 syn +0.0328 risk 0.0743 | Safe blind pick · 52.3% WR · +0.8% with Hero 001
+  Hero 032 +0.0458 meta +0.0661 counter +0.0000 syn +0.0663 risk 0.0866 | Meta pick · 52.5% WR · +1.7% with Hero 001
+pos 4 open
+  Hero 006 +0.1328 meta +0.1392 counter +0.0000 syn +0.0724 risk 0.0789 | Meta pick · 53.6% WR · +1.8% with Hero 001
+  Hero 119 +0.1138 meta +0.1115 counter +0.0000 syn +0.0769 risk 0.0747 | Safe blind pick · 53.0% WR · +1.9% with Hero 001
+  Hero 035 +0.0512 meta +0.1184 counter +0.0000 syn +0.0082 risk 0.0754 | Safe blind pick · 53.1% WR
+  Hero 004 +0.0489 meta +0.0695 counter +0.0000 syn +0.0609 risk 0.0815 | Meta pick · 51.8% WR · +1.5% with Hero 001
+  Hero 094 +0.0075 meta +0.0624 counter +0.0000 syn +0.0277 risk 0.0826 | Meta pick · 52.1% WR · +0.7% with Hero 001
+pos 5 open
+  Hero 028 +0.0895 meta +0.0984 counter +0.0000 syn +0.0699 risk 0.0787 | Meta pick · 52.6% WR · +1.7% with Hero 001
+  Hero 119 +0.0823 meta +0.0800 counter +0.0000 syn +0.0769 risk 0.0747 | Safe blind pick · 53.0% WR · +1.9% with Hero 001
+  Hero 072 +0.0511 meta +0.0863 counter +0.0000 syn +0.0380 risk 0.0732 | Safe blind pick · 52.2% WR · +1.0% with Hero 001
+  Hero 052 +0.0386 meta +0.0294 counter +0.0000 syn +0.0881 risk 0.0789 | Meta pick · 50.8% WR · +2.2% with Hero 001
+  Hero 039 +0.0374 meta +0.0137 counter +0.0000 syn +0.0987 risk 0.0750 | Safe blind pick · 50.4% WR · +2.5% with Hero 001

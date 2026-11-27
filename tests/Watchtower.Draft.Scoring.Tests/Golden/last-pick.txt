@@ -1,0 +1,31 @@
+blind=False allies=32@2,8@3,6@4,1@1
+pos 1 taken by 1
+  Hero 014 +0.5113 meta +0.1436 counter +0.2920 syn +0.0757 risk 0.0000 | +5.7% vs Hero 042, Hero 021 +2
+  Hero 120 +0.4887 meta -0.0067 counter +0.2782 syn +0.2172 risk 0.0000 | +5.5% vs Hero 063, Hero 042 +1
+  Hero 104 +0.2946 meta +0.0350 counter +0.2023 syn +0.0573 risk 0.0000 | +4.5% vs Hero 011, Hero 063 +1
+  Hero 009 +0.2798 meta -0.1111 counter +0.0624 syn +0.3285 risk 0.0000 | +4.0% vs Hero 042, Hero 053
+  Hero 080 +0.2548 meta +0.0665 counter +0.1216 syn +0.0667 risk 0.0000 | +4.0% vs Hero 063, Hero 053 +1
+pos 2 taken by 32
+  Hero 014 +0.4628 meta +0.0951 counter +0.2920 syn +0.0757 risk 0.0000 | +5.7% vs Hero 042, Hero 021 +2
+  Hero 118 +0.2831 meta +0.0494 counter +0.2385 syn -0.0048 risk 0.0000 | +5.8% vs Hero 053, Hero 063 +2
+  Hero 068 +0.2464 meta +0.0906 counter -0.1466 syn +0.3025 risk 0.0000 | +2.8% with Hero 008
+  Hero 016 +0.2421 meta -0.0211 counter +0.1184 syn +0.1448 risk 0.0000 | +4.8% vs Hero 042, Hero 053 +1
+  Hero 002 +0.1974 meta -0.0156 counter +0.0108 syn +0.2022 risk 0.0000 | +3.6% vs Hero 011, Hero 021 +1
+pos 3 taken by 8
+  Hero 049 +0.5800 meta -0.0640 counter +0.4297 syn +0.2143 risk 0.0000 | +6.7% vs Hero 063, Hero 021 +2
+  Hero 120 +0.4901 meta -0.0053 counter +0.2782 syn +0.2172 risk 0.0000 | +5.5% vs Hero 063, Hero 042 +1
+  Hero 093 +0.4473 meta +0.1265 counter +0.2490 syn +0.0718 risk 0.0000 | +5.4% vs Hero 021, Hero 053 +1
+  Hero 124 +0.4468 meta -0.0035 counter +0.2741 syn +0.1762 risk 0.0000 | +4.7% vs Hero 063, Hero 053 +1
+  Hero 102 +0.4081 meta +0.0969 counter +0.1595 syn +0.1517 risk 0.0000 | +6.4% vs Hero 053, Hero 021
+pos 4 taken by 6
+  Hero 004 +0.5009 meta +0.0695 counter +0.1995 syn +0.2319 risk 0.0000 | +4.9% vs Hero 063, Hero 011 +1
+  Hero 035 +0.3540 meta +0.1184 counter +0.2865 syn -0.0509 risk 0.0000 | +5.5% vs Hero 063, Hero 053 +1
+  Hero 022 +0.3180 meta +0.0467 counter +0.2672 syn +0.0041 risk 0.0000 | +6.5% vs Hero 053, Hero 042 +1
+  Hero 108 +0.2982 meta -0.0596 counter +0.1958 syn +0.1620 risk 0.0000 | +5.1% vs Hero 011, Hero 042
+  Hero 055 +0.2860 meta +0.0189 counter +0.2033 syn +0.0638 risk 0.0000 | +4.8% vs Hero 053, Hero 021 +1
+pos 5 open
+  Hero 039 +0.4087 meta +0.0137 counter +0.2884 syn +0.1066 risk 0.0000 | +6.1% vs Hero 063, Hero 053 +2
+  Hero 108 +0.2866 meta -0.0713 counter +0.1958 syn +0.1620 risk 0.0000 | +5.1% vs Hero 011, Hero 042
+  Hero 090 +0.2622 meta -0.0122 counter +0.1464 syn +0.1280 risk 0.0000 | +4.6% vs Hero 042, Hero 021 +2
+  Hero 028 +0.1636 meta +0.0984 counter +0.0415 syn +0.0236 risk 0.0000 | +4.5% vs Hero 053, Hero 021
+  Hero 020 +0.1308 meta +0.1221 counter +0.0951 syn -0.0865 risk 0.0000 | +4.3% vs Hero 053, Hero 063 +1

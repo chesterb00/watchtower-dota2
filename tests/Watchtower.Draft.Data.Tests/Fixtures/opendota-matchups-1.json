@@ -1,0 +1,38 @@
+[
+ {
+  "hero_id": 17,
+  "games_played": 74,
+  "wins": 34,
+  "advantage": 37
+ },
+ {
+  "hero_id": 86,
+  "games_played": 68,
+  "wins": 36,
+  "advantage": 43
+ },
+ {
+  "hero_id": 101,
+  "games_played": 68,
+  "wins": 30,
+  "advantage": 35
+ },
+ {
+  "hero_id": 87,
+  "games_played": 63,
+  "wins": 34,
+  "advantage": 44
+ },
+ {
+  "hero_id": 21,
+  "games_played": 61,
+  "wins": 28,
+  "advantage": 36
+ },
+ {
+  "hero_id": 69,
+  "games_played": 56,
+  "wins": 28,
+  "advantage": 39
+ }
+]

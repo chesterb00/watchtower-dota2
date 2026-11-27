@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms only for the in-box tray icon (NotifyIcon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Watchtower</AssemblyName>
+    <RootNamespace>Watchtower.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\watchtower.ico</ApplicationIcon>
+    <!-- Footprint: workstation GC without the background GC thread; English-only resources. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- No tiered profile-guided optimisation: its instrumented code and re-JITs cost more CPU than this
+         mostly idle app gains (measured in HUD mode: 0.21 % vs 0.88 % of one core). Issue 13. -->
+    <TieredPGO>false</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WFO0003 targets WinForms-hosted apps; this is a WPF app, where PerMonitorV2 belongs in app.manifest. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Avoid WPF/WinForms type-name clashes (Application, MessageBox, ...). -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\watchtower.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- No pen/touch (stylus) support: the overlays never take input that way, and WPF's stylus component
+         (PenImc_cor3.dll) is the only part of the runtime that can install a (same-process) window hook.
+         It is switched off and left out of the release. Issue 13 audit. -->
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.DisableStylusAndTouchSupport" Value="true" />
+  </ItemGroup>
+  <Target Name="ExcludeStylusComponent" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'PenImc_cor3'" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Watchtower.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Watchtower.Audio\Watchtower.Audio.csproj" />
+    <ProjectReference Include="..\Watchtower.Core\Watchtower.Core.csproj" />
+    <ProjectReference Include="..\Watchtower.Draft.Data\Watchtower.Draft.Data.csproj" />
+    <ProjectReference Include="..\Watchtower.Draft.Vision\Watchtower.Draft.Vision.csproj" />
+    <ProjectReference Include="..\Watchtower.Draft.Scoring\Watchtower.Draft.Scoring.csproj" />
+    <ProjectReference Include="..\Watchtower.Gsi\Watchtower.Gsi.csproj" />
+    <ProjectReference Include="..\Watchtower.Interop\Watchtower.Interop.csproj" />
+    <ProjectReference Include="..\Watchtower.Timers\Watchtower.Timers.csproj" />
+  </ItemGroup>
+</Project>

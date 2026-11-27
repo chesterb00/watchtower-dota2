@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure counter-pick scoring engine (Issue 9): no I/O, no network, no UI. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Watchtower.Draft.Data\Watchtower.Draft.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Watchtower.Draft.Scoring.Tests" />
+  </ItemGroup>
+</Project>

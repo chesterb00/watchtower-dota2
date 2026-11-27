@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://watchtower.local/timers.schema.json",
+  "title": "Watchtower timers",
+  "description": "In-game timers for the Watchtower HUD. Times are \"m:ss\" strings or seconds on the game clock.",
+  "type": "object",
+  "$defs": {
+    "time": {
+      "description": "Game-clock time: \"m:ss\" (e.g. \"7:00\") or seconds (e.g. 420).",
+      "oneOf": [
+        { "type": "string", "pattern": "^-?\\d+(:[0-5]\\d)?$" },
+        { "type": "number" }
+      ]
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "leads": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 600 }, "description": "Warn this many seconds before the spawn." },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sound": { "type": "string", "description": "Custom .wav, .mp3 or .ogg file for this timer." },
+        "leadSounds": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Custom sound per lead time, keyed by seconds (e.g. \"30\")." }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["recurring", "list", "perMinute"] },
+        "first": { "$ref": "#/$defs/time" },
+        "every": { "$ref": "#/$defs/time" },
+        "until": { "$ref": "#/$defs/time" },
+        "from": { "$ref": "#/$defs/time" },
+        "at": { "type": "array", "items": { "$ref": "#/$defs/time" } },
+        "atSecond": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 59 } }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Values that replace the normal ones in Turbo matches.",
+      "properties": {
+        "first": { "$ref": "#/$defs/time" },
+        "every": { "$ref": "#/$defs/time" },
+        "until": { "$ref": "#/$defs/time" },
+        "from": { "$ref": "#/$defs/time" },
+        "at": { "type": "array", "items": { "$ref": "#/$defs/time" } },
+        "atSecond": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 59 } },
+        "firstSpawn": { "$ref": "#/$defs/time" },
+        "respawn": { "$ref": "#/$defs/time" },
+        "baseRespawn": { "$ref": "#/$defs/time" },
+        "respawnVariance": { "$ref": "#/$defs/time" },
+        "decrementPerKill": { "$ref": "#/$defs/time" },
+        "minimumBase": { "$ref": "#/$defs/time" },
+        "aegis": { "$ref": "#/$defs/time" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "patch": { "type": "string" },
+    "display": {
+      "type": "object",
+      "properties": {
+        "maxRows": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "flashUnderSeconds": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "justSpawnedSeconds": { "type": "integer", "minimum": 0, "maximum": 30 }
+      }
+    },
+    "audioDefaults": { "$ref": "#/$defs/audio" },
+    "timers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "label": { "type": "string" },
+          "type": { "enum": ["schedule", "tormentor", "roshan"] },
+          "enabled": { "type": "boolean" },
+          "visible": { "type": "boolean", "description": "false = sound only, no HUD row." },
+          "schedule": { "$ref": "#/$defs/schedule" },
+          "turbo": { "$ref": "#/$defs/overrides" },
+          "hideAfter": { "$ref": "#/$defs/time" },
+          "firstSpawn": { "$ref": "#/$defs/time" },
+          "respawn": { "$ref": "#/$defs/time" },
+          "baseRespawn": { "$ref": "#/$defs/time" },
+          "respawnVariance": { "$ref": "#/$defs/time" },
+          "decrementPerKill": { "$ref": "#/$defs/time" },
+          "minimumBase": { "$ref": "#/$defs/time" },
+          "aegis": { "$ref": "#/$defs/time" },
+          "side": {
+            "type": "object",
+            "properties": {
+              "day": { "type": "string" },
+              "night": { "type": "string" },
+              "ignoreNightstalkerNight": { "type": "boolean" }
+            }
+          },
+          "audio": { "$ref": "#/$defs/audio" },
+          "alertAtMaxRespawn": { "type": "boolean", "description": "Roshan only: also announce when the respawn window ends." }
+        }
+      }
+    }
+  }
+}

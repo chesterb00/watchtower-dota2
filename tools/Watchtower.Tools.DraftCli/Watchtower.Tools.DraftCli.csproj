@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer tool: scores a draft typed on the command line with the cached meta data (Issue 9). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>DraftCli</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Watchtower.Core\Watchtower.Core.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Data\Watchtower.Draft.Data.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Scoring\Watchtower.Draft.Scoring.csproj" />
+  </ItemGroup>
+</Project>

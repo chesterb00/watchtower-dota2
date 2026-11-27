@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The ONLY project allowed to declare native calls (WT0002). Every entry point must be on
+       eng/PInvokeAllowlist.txt (WT0001) and never on the hard denylist (WT0003). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Watchtower.Core\Watchtower.Core.csproj" />
+  </ItemGroup>
+</Project>

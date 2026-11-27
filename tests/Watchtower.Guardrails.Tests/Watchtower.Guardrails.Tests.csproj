@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Binary- and repository-level fair-play checks. References every product project so their
+       assemblies land in this output folder, where their metadata is scanned (never loaded or run). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(RepoRoot)eng\analyzers\Watchtower.FairPlay.Analyzers\NativeApiRules.cs" Link="Shared\NativeApiRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Watchtower.App\Watchtower.App.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Core\Watchtower.Core.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Interop\Watchtower.Interop.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Gsi\Watchtower.Gsi.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Timers\Watchtower.Timers.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Audio\Watchtower.Audio.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Data\Watchtower.Draft.Data.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Scoring\Watchtower.Draft.Scoring.csproj" />
+    <ProjectReference Include="..\..\src\Watchtower.Draft.Vision\Watchtower.Draft.Vision.csproj" />
+  </ItemGroup>
+</Project>

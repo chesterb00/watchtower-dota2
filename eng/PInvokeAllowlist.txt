@@ -1,0 +1,51 @@
+# Watchtower P/Invoke allowlist (enforced by the WT0001 analyzer and Watchtower.Guardrails.Tests).
+#
+# Format:   module!EntryPoint    # what it is used for, and why it is fair-play safe
+#   module      DLL name without ".dll", case-insensitive (e.g. user32)
+#   EntryPoint  exact export name (e.g. RegisterHotKey, SetWindowPos)
+#
+# Rules (docs/FAIR_PLAY.md):
+#   * Native calls may only be declared in the Watchtower.Interop project (WT0002).
+#   * The analyzer's hard denylist (process memory, injection, hooks, input automation, process
+#     enumeration, dynamic loading, packet capture) always wins. Listing such an API here has no effect (WT0003).
+#   * Add an entry only in the issue that first needs it, with a reason, reviewed against FAIR_PLAY.md.
+#
+
+# Issue 2 ---------------------------------------------------------------------------------------------
+user32!FindWindowW    # Is a window titled exactly "Dota 2" open? Read-only window-manager query; no process handle.
+
+# Issue 3: overlay windows ----------------------------------------------------------------------------
+# Read-only queries (any window):
+user32!GetForegroundWindow        # Which window is active (show overlays only over Dota). Never changes focus.
+user32!IsWindow                   # Is the cached Dota window handle still valid?
+user32!IsIconic                   # Is Dota minimised (then hide overlays)?
+user32!GetClientRect              # Size of Dota's game area, to place and scale overlays.
+user32!ClientToScreen             # Screen position of Dota's game area.
+user32!GetWindowRect              # Bounds of Watchtower's own overlay (after dragging).
+user32!GetWindowThreadProcessId   # Owner check: proves a window is Watchtower's before any change.
+user32!GetWindowLongPtrW          # Read extended style bits.
+user32!GetWindowDisplayAffinity   # Read whether an own overlay is hidden from capture (tests/diagnostics).
+# Changes (Watchtower's OWN windows only; OverlayWindowInterop throws for any other window):
+user32!SetWindowLongPtrW          # Click-through / no-activate / tool-window styles on own overlays.
+user32!SetWindowPos               # Keep own overlays topmost and move them; always SWP_NOACTIVATE.
+user32!SetWindowDisplayAffinity   # Hide own overlays from screenshots/recordings/streams.
+
+# Issue 5: global hotkeys -----------------------------------------------------------------------------
+# Registered to Watchtower's own message-only window (ownership-checked). No hooks; WM_HOTKEY is received,
+# never sent. Only the exact combination is consumed; all other input reaches Dota untouched.
+user32!RegisterHotKey
+user32!UnregisterHotKey
+
+# Issue 10: draft screen capture -----------------------------------------------------------------------
+# A read-only copy of the top-bar region of the composed DESKTOP, like a screenshot tool, only while GSI
+# reports hero selection (capture lease) and Dota is the foreground window. The source DC is always the
+# screen (GetDC(0)), never Dota's window DC; PrintWindow is on the hard denylist. Own overlays are
+# excluded from capture (WDA_EXCLUDEFROMCAPTURE).
+user32!GetDC                # The screen DC only (hwnd 0); checked by NetworkPolicyTests/ScreenCaptureGuardTests.
+user32!ReleaseDC
+gdi32!CreateCompatibleDC    # In-memory DC for the copy.
+gdi32!CreateDIBSection      # In-memory 32-bit bitmap the copy lands in.
+gdi32!SelectObject
+gdi32!BitBlt                # Copy screen pixels into the in-memory bitmap (SRCCOPY).
+gdi32!DeleteObject
+gdi32!DeleteDC

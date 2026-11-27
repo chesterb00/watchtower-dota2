@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Negative build tests for the fair-play guardrails (NOT part of Watchtower.slnx).
+    eng/Test-Guardrails.ps1 builds this project once per probe with -p:Probe=<Name> and asserts that the
+    build FAILS with the expected diagnostic, and that the empty "Control" build succeeds.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Probes\**" />
+    <None Include="Probes\**" />
+    <Compile Include="Probes\$(Probe).cs" Condition="'$(Probe)' != '' and '$(Probe)' != 'Control'" />
+  </ItemGroup>
+</Project>

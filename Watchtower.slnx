@@ -1,0 +1,52 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="build.ps1" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/PLAN.md" />
+    <File Path="docs/FAIR_PLAY.md" />
+  </Folder>
+  <Folder Name="/eng/">
+    <File Path="eng/BannedSymbols.txt" />
+    <File Path="eng/PInvokeAllowlist.txt" />
+    <File Path="eng/PackageAllowlist.txt" />
+    <File Path="eng/Test-Guardrails.ps1" />
+    <Project Path="eng/analyzers/Watchtower.FairPlay.Analyzers/Watchtower.FairPlay.Analyzers.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Watchtower.App/Watchtower.App.csproj" />
+    <Project Path="src/Watchtower.Core/Watchtower.Core.csproj" />
+    <Project Path="src/Watchtower.Interop/Watchtower.Interop.csproj" />
+    <Project Path="src/Watchtower.Gsi/Watchtower.Gsi.csproj" />
+    <Project Path="src/Watchtower.Timers/Watchtower.Timers.csproj" />
+    <Project Path="src/Watchtower.Audio/Watchtower.Audio.csproj" />
+    <Project Path="src/Watchtower.Draft.Data/Watchtower.Draft.Data.csproj" />
+    <Project Path="src/Watchtower.Draft.Scoring/Watchtower.Draft.Scoring.csproj" />
+    <Project Path="src/Watchtower.Draft.Vision/Watchtower.Draft.Vision.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Watchtower.Tools.GsiReplay/Watchtower.Tools.GsiReplay.csproj" />
+    <Project Path="tools/Watchtower.Tools.Audit/Watchtower.Tools.Audit.csproj" />
+    <Project Path="tools/Watchtower.Tools.FakeDota/Watchtower.Tools.FakeDota.csproj" />
+    <Project Path="tools/Watchtower.Tools.DraftCli/Watchtower.Tools.DraftCli.csproj" />
+    <Project Path="tools/Watchtower.Tools.MetaSync/Watchtower.Tools.MetaSync.csproj" />
+    <Project Path="tools/Watchtower.Tools.PortraitBench/Watchtower.Tools.PortraitBench.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Watchtower.App.Tests/Watchtower.App.Tests.csproj" />
+    <Project Path="tests/Watchtower.Audio.Tests/Watchtower.Audio.Tests.csproj" />
+    <Project Path="tests/Watchtower.Core.Tests/Watchtower.Core.Tests.csproj" />
+    <Project Path="tests/Watchtower.Gsi.Tests/Watchtower.Gsi.Tests.csproj" />
+    <Project Path="tests/Watchtower.Timers.Tests/Watchtower.Timers.Tests.csproj" />
+    <Project Path="tests/Watchtower.Draft.Data.Tests/Watchtower.Draft.Data.Tests.csproj" />
+    <Project Path="tests/Watchtower.Draft.Scoring.Tests/Watchtower.Draft.Scoring.Tests.csproj" />
+    <Project Path="tests/Watchtower.Draft.Vision.Tests/Watchtower.Draft.Vision.Tests.csproj" />
+    <Project Path="tests/Watchtower.Guardrails.Tests/Watchtower.Guardrails.Tests.csproj" />
+    <Project Path="tests/Watchtower.FairPlay.Analyzers.Tests/Watchtower.FairPlay.Analyzers.Tests.csproj" />
+  </Folder>
+</Solution>

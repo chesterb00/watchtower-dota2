@@ -1,0 +1,54 @@
+// Watchtower timers: patch 7.42 defaults.
+//
+// Edit freely: changes apply immediately while Watchtower is running.
+// Times are "m:ss" strings ("7:00") or plain seconds (420), on the in-game clock.
+// If this file has a mistake, Watchtower keeps using the last valid version and shows what is wrong
+// (tray notification + Settings). Delete this file to get the defaults back.
+{
+  "$schema": "./timers.schema.json",
+  "schemaVersion": 1,
+  "patch": "7.42",
+
+  "display": {
+    "maxRows": 7,            // countdown rows shown at once (Tormentor and Roshan rows are always shown)
+    "flashUnderSeconds": 10, // highlight a timer during its last N seconds
+    "justSpawnedSeconds": 3  // show "NOW" for N seconds after a spawn
+  },
+
+  // Defaults for every timer's "audio" block. Per timer you can override:
+  //   "enabled": true/false, "leads": [seconds before the spawn], "volume": 0.0-1.0,
+  //   "sound": "C:\\path\\alert.wav" (also .mp3 / .ogg), "leadSounds": { "10": "C:\\path\\soon.ogg" }
+  // Without a custom sound, Watchtower plays a chime and a spoken cue ("Wisdom in 30 seconds").
+  "audioDefaults": { "enabled": false, "leads": [60, 30, 10], "volume": 1.0 },
+
+  "timers": [
+    { "id": "bounty", "label": "Bounty", "schedule": { "type": "recurring", "first": "0:00", "every": "4:00" } },
+    { "id": "water",  "label": "Water",  "schedule": { "type": "list", "at": ["2:00", "4:00"] } },
+    { "id": "power",  "label": "Power",  "schedule": { "type": "recurring", "first": "6:00", "every": "2:00" }, "audio": { "enabled": true } },
+    { "id": "wisdom", "label": "Wisdom", "schedule": { "type": "recurring", "first": "7:00", "every": "7:00" }, "audio": { "enabled": true } },
+    { "id": "lotus",  "label": "Lotus",  "schedule": { "type": "recurring", "first": "3:00", "every": "3:00" },
+      "turbo": { "first": "1:30", "every": "1:30" },
+      "audio": { "enabled": true } },
+
+    // Neutral camps first spawn at 1:00. For camp-specific pull times, add more "perMinute" timers
+    // (each needs its own "id"), e.g. { "id": "pull-hard", "label": "Pull (hard camp)", ... }.
+    { "id": "stack", "label": "Stack", "schedule": { "type": "perMinute", "atSecond": [53], "from": "1:00" }, "hideAfter": "15:00" },
+    { "id": "pull",  "label": "Pull",  "schedule": { "type": "perMinute", "atSecond": [17, 47], "from": "1:00" }, "hideAfter": "15:00" },
+
+    // Side follows day/night: day = Radiant (south-east), night = Dire (north-west).
+    { "id": "tormentor", "label": "Tormentor", "type": "tormentor",
+      "firstSpawn": "15:00", "respawn": "10:00",
+      "turbo": { "firstSpawn": "7:30", "respawn": "5:00" },
+      "side": { "day": "Radiant", "night": "Dire" },
+      "audio": { "enabled": true } },
+
+    // Pit follows day/night: day = top, night = bottom. Respawn window 8:00-11:00 after the first kill;
+    // the base shrinks by 1:00 per later kill, down to 5:00. Turbo values are halved estimates: verify in game.
+    { "id": "roshan", "label": "Roshan", "type": "roshan",
+      "baseRespawn": "8:00", "respawnVariance": "3:00", "decrementPerKill": "1:00", "minimumBase": "5:00", "aegis": "5:00",
+      "turbo": { "baseRespawn": "4:00", "respawnVariance": "1:30", "decrementPerKill": "0:30", "minimumBase": "2:30" },
+      "side": { "day": "Top pit", "night": "Bottom pit" },
+      "alertAtMaxRespawn": true, // also say "Roshan is up" when the window ends
+      "audio": { "enabled": true } }
+  ]
+}

@@ -1,0 +1,81 @@
+<Window x:Class="Watchtower.App.Draft.CalibrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Watchtower: draft slot calibration"
+        Width="1180"
+        Height="760"
+        MinWidth="820"
+        MinHeight="560"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Watchtower;component/Assets/watchtower.ico">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="10,2" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+    <Style x:Key="Muted" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#666" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <TextBlock Style="{StaticResource Muted}"
+                 Text="During a ranked draft, take a screenshot (Steam: F12; Windows: Win+PrtScn) at the resolution you play. Load it here and line the ten boxes up with the hero portraits of the top bar. The calibration is saved for that resolution, and used for others with the same aspect ratio." />
+      <WrapPanel Margin="0,8,0,0">
+        <Button Content="Load screenshot…" Click="LoadScreenshot_Click" />
+        <Button x:Name="LastCaptureButton" Content="Use the last draft scan" Click="LastCapture_Click" />
+        <TextBlock Text="Zoom" VerticalAlignment="Center" Margin="12,0,6,0" />
+        <ComboBox x:Name="ZoomBox" Width="90" SelectedIndex="0" SelectionChanged="ZoomBox_SelectionChanged">
+          <ComboBoxItem Content="Fit width" />
+          <ComboBoxItem Content="100%" />
+          <ComboBoxItem Content="200%" />
+        </ComboBox>
+        <CheckBox x:Name="PanelBox" Content="Show the draft panel" VerticalAlignment="Center" Margin="12,0,0,0" Click="PanelBox_Click"
+                  ToolTip="Draws the draft assistant panel where it will appear, to check it does not cover the top bar, the hero grid or the Pick button." />
+        <TextBlock x:Name="SourceText" VerticalAlignment="Center" Margin="12,0,0,0" />
+      </WrapPanel>
+    </StackPanel>
+
+    <Grid DockPanel.Dock="Right" Width="300" Margin="12,0,0,0">
+      <StackPanel>
+        <TextBlock Text="Slot boxes (1080p reference pixels)" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <Grid x:Name="ParameterGrid">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="64" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+        </Grid>
+        <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                   Text="Click the image, then use the arrow keys to move all boxes (Shift: 5× faster). Steps are 0.5 reference pixels." />
+        <TextBlock x:Name="ResolutionText" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap" />
+        <TextBlock x:Name="LayoutSourceText" Style="{StaticResource Muted}" Margin="0,2,0,0" />
+        <WrapPanel Margin="0,8,0,0">
+          <Button x:Name="SaveButton" Content="Save for this resolution" Click="Save_Click" />
+        </WrapPanel>
+        <WrapPanel Margin="0,6,0,0">
+          <Button Content="Reset to defaults" Click="Reset_Click" />
+          <Button x:Name="RemoveButton" Content="Remove saved" Click="Remove_Click" />
+        </WrapPanel>
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <TextBlock Text="Slot previews" FontWeight="SemiBold" Margin="0,14,0,4" />
+        <UniformGrid x:Name="PreviewGrid" Columns="5" Rows="2" />
+        <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" Text="Top row Radiant, bottom row Dire. Each box should hold one whole portrait." />
+      </StackPanel>
+    </Grid>
+
+    <Border BorderBrush="#CCC" BorderThickness="1" Background="#222">
+      <ScrollViewer x:Name="ImageScroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="True"
+                    KeyDown="Image_KeyDown" PreviewMouseDown="Image_MouseDown" SizeChanged="ImageScroller_SizeChanged">
+        <Canvas x:Name="ImageCanvas" HorizontalAlignment="Left" VerticalAlignment="Top">
+          <Image x:Name="ShotImage" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+          <TextBlock x:Name="EmptyText" Foreground="#AAA" Margin="16" FontSize="14"
+                     Text="Load a draft screenshot to start." />
+        </Canvas>
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

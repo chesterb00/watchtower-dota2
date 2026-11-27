@@ -1,0 +1,47 @@
+<UserControl x:Class="Watchtower.App.Overlays.DraftPanel"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="330">
+  <UserControl.Resources>
+    <Style x:Key="ControlButton" TargetType="ToggleButton">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Margin" Value="2,0,0,0" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="FontSize" Value="10" />
+      <Setter Property="Foreground" Value="#E6EDF3" />
+      <Setter Property="Background" Value="#33FFFFFF" />
+      <Setter Property="BorderBrush" Value="#66FFFFFF" />
+    </Style>
+  </UserControl.Resources>
+  <Border x:Name="Frame" CornerRadius="6" Background="#E60E131A" BorderBrush="#40FFFFFF" BorderThickness="1" Padding="10,7,10,8">
+    <StackPanel>
+      <DockPanel>
+        <StackPanel x:Name="ControlStrip" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+          <ToggleButton x:Name="CompactButton" Content="Compact" Style="{StaticResource ControlButton}" Click="Compact_Click" />
+          <TextBlock Text="pin" FontSize="10" Foreground="#7F8C99" VerticalAlignment="Center" Margin="6,0,0,0" />
+          <StackPanel x:Name="PinButtons" Orientation="Horizontal" />
+        </StackPanel>
+        <TextBlock Text="WATCHTOWER · DRAFT" FontSize="9" FontWeight="Bold" Foreground="#3FD0C9" VerticalAlignment="Center" />
+      </DockPanel>
+      <TextBlock x:Name="TitleText" FontSize="10" Foreground="#8B98A5" TextTrimming="CharacterEllipsis" Margin="0,1,0,0" />
+      <TextBlock x:Name="NoticeText" FontSize="10" Foreground="#F0B429" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="Collapsed" />
+      <Grid x:Name="PicksGrid" Margin="0,6,0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="52" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="Allies" FontSize="10" Foreground="#4CD137" VerticalAlignment="Center" />
+        <WrapPanel x:Name="AllyChips" Grid.Column="1" />
+        <TextBlock Grid.Row="1" Text="Enemies" FontSize="10" Foreground="#F04E4E" VerticalAlignment="Center" Margin="0,2,0,0" />
+        <WrapPanel x:Name="EnemyChips" Grid.Row="1" Grid.Column="1" Margin="0,2,0,0" />
+      </Grid>
+      <StackPanel x:Name="PositionsPanel" />
+      <TextBlock x:Name="StatusText" FontSize="9" Foreground="#5F6B76" TextWrapping="Wrap" Margin="0,5,0,0" />
+    </StackPanel>
+  </Border>
+</UserControl>

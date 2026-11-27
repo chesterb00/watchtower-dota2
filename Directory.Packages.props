@@ -1,0 +1,23 @@
+<Project>
+  <!-- Central package management. Every package here must also be listed in eng/PackageAllowlist.txt
+       (enforced by Watchtower.Guardrails.Tests). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Analyzers: pinned to Roslyn 4.14 so they load on any .NET 9/10 SDK compiler. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="4.14.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
+    <!-- Runtime -->
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <!-- Audio (Issue 6). NAudio.Wasapi pinned to the listed 3.x line (an unlisted "22.0.0" also exists). -->
+    <PackageVersion Include="NAudio.Core" Version="3.3.0" />
+    <PackageVersion Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageVersion Include="NAudio.Vorbis" Version="3.0.0" />
+    <PackageVersion Include="System.Speech" Version="10.0.15" />
+    <!-- Tests -->
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+</Project>
